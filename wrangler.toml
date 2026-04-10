@@ -1,0 +1,19 @@
+name = "cf-ai-debate"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers AI binding — gives access to Llama 3.3
+[ai]
+binding = "AI"
+remote = true
+
+# Durable Objects — one per debate session for persistent memory
+[[durable_objects.bindings]]
+name = "DEBATE_ROOM"
+class_name = "DebateRoom"
+
+# Required: tells Cloudflare to create the DO class on first deploy
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DebateRoom"]
